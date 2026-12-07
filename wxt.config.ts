@@ -1,28 +1,33 @@
 import { defineConfig } from "wxt";
-
-process.env.HOME;
+import { ACTION_COUNT, commandName } from "./lib/config";
 
 // See https://wxt.dev/api/config.html
 export default defineConfig({
+  manifestVersion: 3,
   manifest: {
     name: "__MSG_extName__",
     description: "__MSG_extDescription__",
     default_locale: "en",
-    permissions: ["messagesRead", "messagesMove", "accountsRead"],
-    commands: {
-      ...Object.fromEntries(
-        Array.from(
-          { length: 10 },
-          (_, i) =>
-            [
-              `general-${i}`,
-              {
-                description: `__MSG_generalAction${i}_description__`,
-              },
-            ] as const,
-        ),
-      ),
+    browser_specific_settings: {
+      gecko: {
+        id: "unified-mover@bano.dev",
+        strict_min_version: "140.0",
+      },
     },
+    permissions: [
+      "messagesRead",
+      "messagesMove",
+      "accountsRead",
+      "storage",
+      "notifications",
+    ],
+    // Fixed slots; users bind keys in Thunderbird's shortcut manager.
+    commands: Object.fromEntries(
+      Array.from({ length: ACTION_COUNT }, (_, i) => [
+        commandName(i),
+        { description: `__MSG_generalAction${i}_description__` },
+      ]),
+    ),
   },
   webExt: {
     binaries: {

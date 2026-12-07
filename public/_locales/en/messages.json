@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Unified inbox utils"
+    "message": "Unified Mover"
   },
   "extDescription": {
-    "message": "Unified inbox utils"
+    "message": "Move selected messages from the Unified Inbox to each account's own folder with one shortcut."
   },
   "generalAction0_description": {
     "message": "General action #1"
@@ -36,6 +36,64 @@
     "message": "General action #10"
   },
   "optionsPage_title": {
-    "message": "Unified move Options"
+    "message": "Unified Mover"
+  },
+  "optionsPage_intro": {
+    "message": "Each action moves selected messages into the chosen folder of their own account. Accounts left at “—” are skipped."
+  },
+  "optionsPage_changeShortcuts": {
+    "message": "Change shortcuts…"
+  },
+  "notify_moved": {
+    "message": "Moved $COUNT$ message(s).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "notify_skippedNoTarget": {
+    "message": "Skipped $COUNT$ from $ACCOUNT$: no target folder set.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "account": {
+        "content": "$2"
+      }
+    }
+  },
+  "notify_skippedMissing": {
+    "message": "Skipped $COUNT$ from $ACCOUNT$: target folder not found.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "account": {
+        "content": "$2"
+      }
+    }
+  },
+  "notify_failed": {
+    "message": "Failed to move $COUNT$: $ERROR$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "notify_targetsRemoved": {
+    "message": "Folder $FOLDER$ was renamed, moved or deleted. Removed it as a target from $COUNT$ action(s).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "folder": {
+        "content": "$2"
+      }
+    }
   }
 }

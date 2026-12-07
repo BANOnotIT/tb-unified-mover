@@ -1,14 +1,9 @@
 import "./style.css";
 
 import Alpine from "@alpinejs/csp";
-
-import { createAccountsStore } from "@/stores/accountsStore";
-import { createCommandsStore } from "@/stores/commandsStore";
-
-Alpine.store("extensionCommands", createCommandsStore(Alpine));
-Alpine.store("accounts", createAccountsStore(Alpine));
-
-window.Alpine = Alpine;
-Alpine.start();
+import { browserThunderbird } from "@/lib/browserThunderbird";
+import { startOptions } from "./app";
 
 document.title = browser.i18n.getMessage("optionsPage_title");
+window.Alpine = Alpine;
+startOptions(browserThunderbird(), Alpine);

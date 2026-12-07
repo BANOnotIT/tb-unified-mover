@@ -1,6 +1,6 @@
 {
-  "name": "wxt-starter",
-  "description": "manifest.json description",
+  "name": "unified-mover",
+  "description": "Move messages from the Unified Inbox to each account's own folder with one shortcut",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,17 +9,20 @@
     "build": "wxt build -b firefox",
     "zip": "wxt zip -b firefox",
     "compile": "tsc --noEmit",
-    "postinstall": "wxt prepare"
+    "postinstall": "wxt prepare",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "devDependencies": {
-    "@types/firefox-webext-browser": "^143.0.0",
+    "@thunderbirdops/webext-types": "161.0.0",
+    "happy-dom": "^21.0.4",
     "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
     "wxt": "^0.20.6"
   },
   "dependencies": {
     "@alpinejs/csp": "^3.15.4",
     "@types/alpinejs": "^3.13.11",
-    "@types/thunderbird-webext-browser": "^127.0.0",
     "alpinejs": "^3.15.4"
   }
 }

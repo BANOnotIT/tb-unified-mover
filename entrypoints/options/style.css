@@ -1,97 +1,100 @@
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
   color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
+  --fg: #1d1d1f;
+  --muted: #6b6b70;
+  --bg: #ffffff;
+  --card: #f5f5f7;
+  --border: #d9d9de;
+  --warn: #b3261e;
+  font-family: system-ui, sans-serif;
+  line-height: 1.45;
+  color: var(--fg);
+  background: var(--bg);
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #e8e8ea;
+    --muted: #a0a0a8;
+    --bg: #1c1b22;
+    --card: #2a2a33;
+    --border: #3d3d48;
+    --warn: #ff8a80;
+  }
 }
-a:hover {
-  color: #535bf2;
+
+[x-cloak] {
+  display: none !important;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+  padding: 1.5rem 1rem 3rem;
 }
 
 #app {
-  max-width: 1280px;
+  max-width: 48rem;
   margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #54bc4ae0);
-}
-.logo.vanilla:hover {
-  filter: drop-shadow(0 0 2em #3178c6aa);
+.page-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.4rem;
 }
 
-.card {
-  padding: 2em;
+.page-header p {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
 }
 
-.read-the-docs {
-  color: #888;
-}
-
-button {
+.slot {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+.slot header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.slot input[name="name"] {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.3rem 0.5rem;
+}
+
+.shortcut {
+  font-family: ui-monospace, monospace;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.target {
+  display: grid;
+  grid-template-columns: minmax(6rem, 12rem) minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+  padding: 0.2rem 0;
+}
+
+.target select {
+  font: inherit;
+  min-width: 0;
+}
+
+.broken {
+  grid-column: 2;
+  color: var(--warn);
+  font-size: 0.9em;
+}
+
+.broken[hidden] {
+  display: none;
 }

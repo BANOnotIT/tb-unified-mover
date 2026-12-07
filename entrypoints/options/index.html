@@ -3,36 +3,60 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Options title</title>
+        <title>Unified Mover</title>
         <meta name="manifest.open_in_tab" content="true" />
     </head>
     <body>
-        <div id="app">
-            <div x-data x-cloak>
-                <ul>
+        <main id="app" x-data x-cloak>
+            <header class="page-header">
+                <h1 x-text="$store.options.text.title"></h1>
+                <p x-text="$store.options.text.intro"></p>
+                <button
+                    type="button"
+                    class="change-shortcuts"
+                    @click="$store.options.openShortcutSettings()"
+                    x-text="$store.options.text.changeShortcuts"
+                ></button>
+            </header>
+            <template x-for="slot in $store.options.slots" :key="slot.index">
+                <section class="slot" :data-slot="slot.index">
+                    <header>
+                        <input
+                            name="name"
+                            type="text"
+                            :placeholder="slot.placeholder"
+                            :value="$store.options.name(slot)"
+                            @change="$store.options.setName(slot, $event)"
+                        />
+                        <kbd class="shortcut" x-text="slot.shortcut"></kbd>
+                    </header>
                     <template
-                        x-for="(command, idx) in $store.extensionCommands.commands"
+                        x-for="account in $store.options.accounts"
+                        :key="account.id"
                     >
-                        <li>
-                            Name: <span x-text="command.name"></span>
-                            <span
-                                x-text="command.shortcut"
-                                class="-shortcut"
-                            ></span>
-                        </li>
+                        <label class="target">
+                            <span x-text="account.name"></span>
+                            <select
+                                :data-account="account.id"
+                                @change="$store.options.setTarget(slot, account, $event)"
+                            >
+                                <option value="">—</option>
+                                <template
+                                    x-for="folder in account.folders"
+                                    :key="folder.path"
+                                >
+                                    <option
+                                        :value="folder.path"
+                                        :selected="$store.options.targetPath(slot, account) === folder.path"
+                                        x-text="folder.label"
+                                    ></option>
+                                </template>
+                            </select>
+                        </label>
                     </template>
-                </ul>
-            </div>
-
-            <ul x-data>
-                <template x-for="account in $store.accounts.accounts">
-                    <li>
-                        #<span x-text="account.id"></span> /
-                        <span x-text="account.name"></span>
-                    </li>
-                </template>
-            </ul>
-        </div>
+                </section>
+            </template>
+        </main>
         <script type="module" src="./main.ts"></script>
     </body>
 </html>
