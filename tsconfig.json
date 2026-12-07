@@ -1,0 +1,6 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": {
+    "types": ["@types/thunderbird-webext-browser", "./alpine.d.ts"],
+  },
+}

@@ -1,0 +1,41 @@
+{
+  "extName": {
+    "message": "Unified inbox utils"
+  },
+  "extDescription": {
+    "message": "Unified inbox utils"
+  },
+  "generalAction0_description": {
+    "message": "General action #1"
+  },
+  "generalAction1_description": {
+    "message": "General action #2"
+  },
+  "generalAction2_description": {
+    "message": "General action #3"
+  },
+  "generalAction3_description": {
+    "message": "General action #4"
+  },
+  "generalAction4_description": {
+    "message": "General action #5"
+  },
+  "generalAction5_description": {
+    "message": "General action #6"
+  },
+  "generalAction6_description": {
+    "message": "General action #7"
+  },
+  "generalAction7_description": {
+    "message": "General action #8"
+  },
+  "generalAction8_description": {
+    "message": "General action #9"
+  },
+  "generalAction9_description": {
+    "message": "General action #10"
+  },
+  "optionsPage_title": {
+    "message": "Unified move Options"
+  }
+}
